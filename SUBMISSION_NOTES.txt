@@ -1,0 +1,13 @@
+BUILD STATUS / IMPORTANT BEFORE SUBMISSION
+
+This archive contains a complete, annotated regression workflow and assessment-aligned report draft.
+
+The raw Bike Sharing dataset could not be downloaded during packaging because network access was unavailable. The notebook will try to download the data at runtime. If that fails, manually obtain the hourly UCI file (hour.csv) and place it at data/raw/hour.csv. The notebook has not been run against the real dataset in this packaging environment, so no real metrics, charts, model conclusions or report results are claimed.
+
+Before submission:
+1. Run the notebook in VS Code from top to bottom using the requirements.
+2. Inspect all outputs and generated charts.
+3. Replace the marked report placeholders with actual outputs and interpretations.
+4. Complete the personal reflection and accurately disclose GenAI use.
+5. Add actual certification evidence (if earned) and public GitHub URL.
+6. Review the report and notebook for academic integrity, correct references, and your own understanding.
