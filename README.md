@@ -55,5 +55,4 @@ The notebook attempts to download the dataset into `data/raw/`. It generates fig
 - MAE, RMSE and R²; predicted-versus-actual and residual diagnostics
 - Permutation feature importance
 
-## Academic integrity / completion
-This is a project scaffold and draft written to support your learning, not a claim that the analysis has been executed in your environment. Run every notebook cell, verify outputs and interpretations, fill report placeholders with your actual results, write an authentic personal reflection, state your AI use accurately, add evidence for certifications you completed, and add your public GitHub repository URL before submission. Do not submit unverified results or placeholder text.
+
