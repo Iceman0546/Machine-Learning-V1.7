@@ -1,13 +1,11 @@
-# Data provenance and licence
+# Dataset provenance
 
-**Dataset:** Bike Sharing (hourly, (that's why called hour.csv))  
-**Original source:** UCI Machine Learning Repository, dataset 275  
-**Citation:** Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. DOI: https://doi.org/10.24432/C5W894  
-**Licence listed by UCI:** Creative Commons Attribution 4.0 International (CC BY 4.0). Licence terms: https://creativecommons.org/licenses/by/4.0/  
-**Landing page:** https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset
+Dataset: UCI Bike Sharing Dataset, hourly file `hour.csv`. Original source: Fanaee-T, H. (2013), UCI Machine Learning Repository, DOI https://doi.org/10.24432/C5W894. The official UCI page describes the Capital Bikeshare hourly/daily data from 2011–2012, marks the associated task as regression, states that the dataset has no missing values, and specifies CC BY 4.0 (accessed 27 November 2026).
 
-The original data records hourly and daily rental-bike counts for Capital Bikeshare in Washington, DC, during 2011–2012, with weather and calendar fields. This notebook uses the hourly file.
+The bundled hourly CSV has 17,379 rows and 17 columns. The project is using `hour.csv` specifically, not the separate daily file. The local copy avoids runtime internet downloads and SSL issues. Its SHA-256 checksum is recorded in `reports/run_summary.json`.
 
-The target `cnt` is the sum of `casual` and `registered`; those columns are excluded as target leakage. The identifier `instant` is excluded. The data are ordered by date and hour, with the last 20% held out as a chronological test set. Normalised weather values are retained in the source scale.
+`cnt` is the total hourly rental count. `casual` and `registered` add to `cnt` and are excluded from modelling to prevent target leakage. `instant` is a record identifier and is excluded. Weather measurements are normalised in the source dataset: temperature and feeling temperature are normalised from stated Celsius ranges; humidity and wind speed are scaled. Do not report them as raw physical units without reversing the source normalisation.
 
-A mirror is used only as a download fallback if the official archive is unavailable. The source citation and licence refer to the original UCI dataset; verify the downloaded file matches the hourly UCI file before analysis.
+Season codes in the official dataset: 1 winter, 2 spring, 3 summer, 4 fall. Weekday code 0 is Sunday in this hourly file.
+
+Attribution: Fanaee-T, H. (2013). *Bike Sharing* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894. Licence: Creative Commons Attribution 4.0 International (CC BY 4.0). Include attribution and verify citation requirements before submission.

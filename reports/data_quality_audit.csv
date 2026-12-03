@@ -1,0 +1,6 @@
+Issue,Observed,Treatment / interpretation
+Zero windspeed,2180.0,Retain as possible calm conditions; test sensitivity
+Zero humidity,22.0,Treat zero as suspicious missing; median-impute in model pipeline
+Missing hourly timestamps,165.0,Report gaps; do not invent target values
+temp-atemp correlation,0.9877,"Drop atemp, retain temp to reduce redundancy"
+Target skew,1.277,Use MAE/RMSE/R2 and note right-skew

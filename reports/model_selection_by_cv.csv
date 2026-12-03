@@ -1,0 +1,12 @@
+Model,CV_MAE_mean
+Random Forest,56.812382793260674
+Tuned Random Forest,56.812382793260674
+Tuned HistGradientBoosting,56.986552935489804
+HistGradientBoosting,60.502722984744686
+Extra Trees,63.99250405968839
+Tuned Extra Trees,63.99250405968839
+Ridge,99.84949076933292
+Linear Regression,103.82969519164256
+Dummy mean,138.08119338586033
+Weekday-hour seasonal profile,142.28784935135377
+Poisson Regression,146.23714967023076

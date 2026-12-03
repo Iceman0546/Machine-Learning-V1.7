@@ -1,45 +1,32 @@
-# Version 2.0 — Assessment alignment and submission checklist
+# Version 3.0 — Assessment alignment and submission checklist
 
-This checklist is based on the uploaded CMP6202 Coursework Assessment Brief (2026–27). It is a planning aid, not a grade guarantee.
+This is an alignment aid, not a mark guarantee. The full original marking brief was not present in the Version 2.5 project ZIP; this map uses the earlier assessment notes (Dataset/questions 15%, Modelling 30%, Code 20%, Report 15%, Reflection 20%). Upload the original brief for a precise item-by-item check.
 
-## Marking weights
-- Dataset(s) and questions: **15%**
-- Modelling: **30%**
-- Code: **20%**
-- Report: **15%**
-- Reflection: **20%**
-
-## Coursework brief requirements crosswalk
-| Requirement in brief | Where the project supports it | Student must verify/complete |
+| Area | Evidence in Version 3.0 | Student tasks / evidence to finalise |
 |---|---|---|
-| Dataset open access, exact source and licence | README, DATA_PROVENANCE.md, notebook | Cite UCI dataset; verify licence wording from source page; explain selection |
-| Dataset at least 3,000 rows | validation checks | Describe dataset size and suitability |
-| 2–3 research questions | report draft/notebook prompts | Answer the questions using observed plots and metrics |
-| Regression task identification | notebook and report draft | Explain target and use-case |
-| Data understanding, quality, missing values and duplicates | inspection/cleaning cells | Report actual check outputs; discuss data limitations |
-| EDA plots/statistical summaries | notebook produces 10 EDA figures | Interpret figures, do not merely paste them |
-| Chronological split rationale | 80/20 split | Explain why later-period testing is appropriate |
-| Algorithms, preprocessing, evaluation metrics | notebook | Explain choices and results in your own words |
-| Cross-validation and tuning | training-only time-series folds and compact grid | Explain settings and compare tuned vs initial RF |
-| Test evaluation and further improvement | metrics, diagnostics, permutation importance | Discuss residual patterns, error size, limitations |
-| Conclusion and recommendations | report draft | Ground recommendations in actual results |
-| Individual reflection | report/notebook prompt | Write your own specific challenges and what you learned |
-| Certification evidence | notebook/report prompt | Attach verifiable evidence for each completed certificate; do not claim certificates not earned |
-| Reproducible code, data, README, ZIP | this project | Rerun from clean kernel and retain outputs |
-| BCU Harvard referencing | REFERENCES.md and report prompt | Check citation formatting and add references for any extra resources/tutorials |
+| Dataset and questions (15%) | Source/checksum; zero values; missing timestamps; correlation; skew; EDA and data-quality treatment rationale | Confirm official UCI licence/citation; state questions; critically interpret selected charts and findings |
+| Modelling (30%) | 3 chronological folds; mean and weekday-hour baselines; linear/Ridge/Poisson/RF/ET/HGB; engineered features; tuning for RF/ET/HGB; CV selection; holdout metrics; residual by hour/month | Explain why holdout cannot select models; discuss fold variability, near-tie selection, overfitting, time growth, wind sensitivity and limitations |
+| Code (20%) | Comments; pipelines; vectorised profile baseline; leakage exclusion; deterministic settings; bundled data; notebook outputs; validator | Restart kernel and Run All on own environment; review every output; include exact environment/steps |
+| Report (15%) | Updated report scaffold, result summary, figures and tables | Complete report according to original brief: cover, word count, formatting, Harvard references, citations, figure interpretation and clear limitations |
+| Reflection (20%) | Reflection prompts preserve actual challenges | Write personal reflection based on genuine experience; attach certification proof only if earned; AI disclosure accurately |
 
-## Important assessment-integrity note
-The assessment brief says the work must be the student's own original work and AI use must be declared. Use this project as a learning scaffold: run and check the code, understand each decision, write the final analysis/reflection yourself, and declare AI support accurately (why, what, which tool, and any generated text/code used directly). You may be asked to discuss your approach.
+## Version 3.0 enhancements
+- Investigated 2,180 zero windspeed values; tested retain vs missing interpretation (retain performed slightly better in sampled CV).
+- Treated 22 zero humidity values as suspicious missing and median-imputed in pipeline.
+- Identified 165 absent hourly timestamps; did not invent target values.
+- Dropped `atemp` due to 0.9877 correlation with `temp`; noted target skew 1.277.
+- Added cyclical hour, hour-working-day interaction, squared temperature and elapsed-day trend.
+- Three expanding chronological folds on every fourth training observation to reduce compute; tuning uses the same sample/folds.
+- Tested 2 settings each for Random Forest, Extra Trees and HistGradientBoosting (6 configurations total), then refit the best settings on full training data. The search remains deliberately bounded.
+- Added demand growth and monthly residual bias interpretation; vectorised baseline and code comments.
 
-## Before submission
-- [ ] Restart notebook kernel and Run All from top.
-- [ ] Check every cell completes without error.
-- [ ] Review generated figures; confirm axes, units, labels, and that each plot supports a stated question.
-- [ ] Check generated metrics/summary and write report using those exact values.
-- [ ] Write interpretations in your own words; avoid causal claims from observational charts.
-- [ ] Complete report within 3,000 words (references excluded; +10% tolerance per brief).
-- [ ] Include cover sheet and 11 pt font / 1.5 spacing as brief specifies.
-- [ ] Include your reflection and real certification evidence.
-- [ ] Complete AI declaration accurately.
-- [ ] Include source, exact dataset licence, and BCU Harvard references.
-- [ ] ZIP the reproducible code, dataset, README, report, and evidence; upload via Moodle.
+## Submission checklist
+- [ ] Restart kernel and Run All in VS Code on your own computer.
+- [ ] Confirm run summary, CV table, holdout metrics and figure inventory agree.
+- [ ] Inspect the generated graphs; use a purposeful subset in report and interpret.
+- [ ] Verify UCI source and licence; cite dataset and method sources.
+- [ ] Complete report, formatting, word count and cover sheet from brief.
+- [ ] Write your own critical discussion and personal reflection.
+- [ ] Attach genuine certification evidence only; accurate AI-use declaration.
+- [ ] Include GitHub/public repo if required.
+- [ ] Submit correct notebook, report and ZIP to Moodle.

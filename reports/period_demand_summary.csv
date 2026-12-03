@@ -1,0 +1,3 @@
+Period,Rows,Mean rentals,Median rentals
+Train,13891,174.62400115182493,130.0
+Holdout,3488,248.55991972477065,204.5
