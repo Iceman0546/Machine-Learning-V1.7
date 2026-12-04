@@ -14,36 +14,40 @@ The final notebook is located at:
 
 `notebooks/bike_sharing_regression.ipynb`
 
-## How to Run the Project
+## Requirements
 
-1. Download the repository and extract the project folder.
-2. Open the extracted project folder in Visual Studio Code (this is where it was made).
-3. Open a terminal in the main project directory.
-4. Create a Python virtual environment:
+- Python 3.13
+- numPy >= 1.24
+- pandas >= 2.0
+- scikit-learn >= 1.3
+- Matplotlib >= 3.7
+- Jupyter >= 1.0
+- nbformat >= 5.9
+- nbclient >= 0.8
+- python-docx >= 1.0
+- threadpoolctl >= 3.1
+
+## Installation
+
+1. Install Python 3.13.
+2. Open the project folder in VS Code.
+3. Open the terminal and create a virtual environment:
 
    `python -m venv .venv`
 
-5. Activate the virtual environment in Windows PowerShell:
+4. Activate the environment:
 
    `.\.venv\Scripts\Activate.ps1`
 
-   If script execution is blocked, try running:
-
-   `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`
-
-   If it still doesnt work maybe your PC has blocked unknown files usage.
-
-6. Install the required libraries:
+5. Install the required packages:
 
    `python -m pip install --upgrade pip`
 
-   `pip install -r requirements.txt`
+   `python -m pip install -r requirements.txt`
 
-7. Open `notebooks/bike_sharing_regression.ipynb` in VS Code.
-8. Select the `.venv` Python environment as the notebook kernel.
-9. Select **Restart Kernel** to reset the run and then **Run All** to execute the notebook from beginning to end.
+6. Select the `.venv` Python interpreter in VS Code.
 
-The original dataset is included in the repository, it will download alongside notebbook.
+7. Open `notebooks/bike_sharing_regression.ipynb` and select the `.venv` kernel.
 
 ## Tools Used During Development
 
