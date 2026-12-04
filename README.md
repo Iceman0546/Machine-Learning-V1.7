@@ -59,10 +59,7 @@ The original dataset is included in the repository, it will download alongside n
 - `data/raw/hour.csv` – Original hourly UCI Bike Sharing dataset.
 - `reports/figures/` – Generated charts and visualisations.
 - `reports/` – Model results, cross-validation scores, tuning results, data-quality audit and residual analysis.
-- `reports/RUN_RESULTS.md` – Summary of the latest Version 4.1 execution results.
 - `requirements.txt` – Python libraries required to run the project.
-- `REFERENCES.md` – References used throughout the project.
-- `DATA_PROVENANCE.md` – Information about the dataset and its source.
 - `validate_project.py` – Script for checking project files and results.
 
 ## Week 1 – Project Setup and Dataset Loading
