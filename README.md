@@ -51,7 +51,7 @@ The original dataset is included in the repository, it will download alongside n
 - Python was used for data processing, visualisation and machine learning.
 - Jupyter Notebook support in VS Code was used to organise and execute the analysis.
 - Git and GitHub were used for project version control.
-- The project uses a `requirements.txt` file to specify the Python libraries needed to run the analysis.
+- The project uses a `requirements.txt` file to specify the Python libraries you need to run to see the report, figures and analysis
 
 ## Project Structure
 
@@ -208,7 +208,7 @@ The final model selected through cross-validation was **Tuned HistGradientBoosti
 
 ## Version 4.1 – Final Results
 
-The latest stored Version 4.1 results show that Tuned HistGradientBoosting was selected using the lowest mean chronological cross-validation MAE.
+The latest Version 4.1 results show that Tuned HistGradientBoosting was selected using the lowest mean chronological cross-validation MAE.
 
 Evaluation metric / Result 
 Cross-validation MAE = 51.3622
@@ -218,9 +218,10 @@ Holdout R² = 0.90005
 
 The model achieved an R² of approximately 0.90 on the holdout dataset.
 
-Tuned Extra Trees achieved slightly lower holdout errors in this particular evaluation. However, Tuned HistGradientBoosting remained the selected model because the project used the lowest mean training cross-validation MAE as its predefined selection rule. The holdout results were used for final evaluation rather than model selection.
+My overall verdict is that even though Tuned Extra Trees achieved slightly lower holdout errors in this particular evaluation... I still believe Tuned HistGradientBoosting remained the selected model because the project used the lowest mean training cross-validation MAE as its predefined selection rule. 
 
-These results are based on the stored Version 4.1 execution outputs. Running the notebook again may produce small differences depending on the software environment.
+The holdout results were used for final evaluation rather than model selection.
+
 
 ## References
 
