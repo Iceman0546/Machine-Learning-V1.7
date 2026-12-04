@@ -1,53 +1,87 @@
-# Version 3.0 — verified run results
+# Version 4.1 — current clean-execution snapshot
 
-This file is generated/updated for the Version 3.0 project snapshot. Do not mix it with Version 2.0 or 2.5 values. Run the notebook in your own environment before submission and update the report from that run.
+This file reflects the Version 4.1 project outputs currently stored in the package. The main notebook has 37 code cells with stored execution counts and no stored errors. A fresh run in the student's own VS Code is still required to confirm their environment and regenerate the outputs.
 
 ## Dataset and split
-- Dataset: UCI hourly Bike Sharing, 17,379 rows × 17 columns.
-- Train: 13,891 rows, 2011-01-01 to 2012-08-06.
-- Holdout: 3,488 rows, 2012-08-07 to 2012-12-31.
-- CV: three chronological folds on every fourth training observation; tuning uses same sample/folds; final fit and holdout predictions use all rows.
+- 17,379 rows × 17 columns; exact duplicates: 0.
+- Train: 13,891 observations, 2011-01-01 through 2012-08-06.
+- Holdout: 3,488 observations, 2012-08-07 through 2012-12-31.
+- Three expanding chronological CV folds and tuning use every fourth training observation. Final refit/holdout evaluation use the full train and test rows.
 
-## Model selected by CV
-- **Tuned HistGradientBoosting**
-- CV MAE: **56.8063**
-- Holdout MAE: **51.2863**
-- Holdout RMSE: **76.5580**
-- Holdout R²: **0.87944**
+## Selection and holdout
+- CV-selected: **Tuned HistGradientBoosting**.
+- CV MAE: **51.3622**.
+- Holdout MAE: **45.1272**.
+- Holdout RMSE: **69.7101**.
+- Holdout R²: **0.90005**.
+- Selection rule is lowest mean training CV MAE, never holdout score.
 
-CV score for Tuned Random Forest: 56.8124 (difference from winner is 0.0061, effectively a near-tie relative to fold variability). Model selection strictly follows the lowest CV MAE rule.
-
-## Holdout metrics (all reported; not used for selection)
-
+## Holdout model comparison
 | Model | MAE | RMSE | R² |
 |---|---:|---:|---:|
-| Dummy mean | 174.97 | 232.56 | -0.112 |
-| Linear Regression | 98.99 | 133.94 | 0.631 |
-| Ridge | 99.04 | 133.98 | 0.631 |
-| Poisson Regression | 77.39 | 111.54 | 0.744 |
-| Random Forest | 44.32 | 71.35 | 0.895 |
-| Extra Trees | 45.04 | 70.34 | 0.898 |
-| HistGradientBoosting | 54.88 | 80.81 | 0.866 |
-| Weekday-hour seasonal profile | 100.50 | 143.70 | 0.575 |
-| Tuned Random Forest | 44.32 | 71.35 | 0.895 |
-| Tuned Extra Trees | 45.04 | 70.34 | 0.898 |
-| Tuned HistGradientBoosting | 51.29 | 76.56 | 0.879 |
+| Tuned Extra Trees | 44.1686 | 69.3122 | 0.90118 |
+| Random Forest | 44.3189 | 71.3537 | 0.89528 |
+| Tuned Random Forest | 44.4310 | 71.2823 | 0.89549 |
+| Extra Trees | 45.0413 | 70.3438 | 0.89822 |
+| Tuned HistGradientBoosting | 45.1272 | 69.7101 | 0.90005 |
+| HistGradientBoosting | 55.3864 | 81.3651 | 0.86383 |
+| Poisson Regression | 77.3941 | 111.5399 | 0.74410 |
+| Linear Regression | 98.9859 | 133.9400 | 0.63100 |
+| Ridge | 99.0435 | 133.9825 | 0.63076 |
+| Weekday-hour seasonal profile | 100.5007 | 143.6964 | 0.57528 |
+| Dummy mean | 174.9711 | 232.5588 | -0.11244 |
 
-## Data-quality findings
-- Wind speed zero: 2,180. Retain-zero sensitivity CV MAE 64.164 vs zero-to-missing 65.034 (on the CV sample); small difference, so zero remains a possible calm-weather value.
-- Humidity zero: 22, treated as suspicious missing.
-- Missing hourly timestamps: 165; no target rows imputed.
-- temp/atemp correlation: 0.9877; `atemp` dropped.
-- Target skew: 1.277.
+## CV comparison (mean MAE ± fold standard deviation)
+| Model | Mean MAE | Fold SD |
+|---|---:|---:|
+| Random Forest | 56.8124 | 26.8434 |
+| Tuned Random Forest | 56.7792 | 23.0447 |
+| HistGradientBoosting | 60.5027 | 29.3530 |
+| Extra Trees | 63.9925 | 24.8173 |
+| Tuned Extra Trees | 62.7778 | 21.2193 |
+| Tuned HistGradientBoosting | 51.3622 | 16.5032 |
+| Weekday-hour seasonal profile | 90.7911 | 56.1573 |
+| Ridge | 99.8495 | 14.8177 |
+| Linear Regression | 103.8297 | 10.2301 |
+| Dummy mean | 138.0812 | 53.3000 |
+| Poisson Regression | 146.2371 | 98.0184 |
 
-## Tuning tested
-- RF: 2 settings (max depth 10 vs unlimited). Selected unlimited depth, 25 estimators, min leaf 2, max features 0.8.
-- Extra Trees: 2 settings (max depth unlimited vs 20); selected unlimited depth, 25 estimators, min leaf 2, max features 0.8.
-- HGB: 2 settings (learning rate 0.05 vs 0.1); selected 0.1, 50 iterations, 15 leaves, L2=1.0.
+## CV scores for tuned candidates
+| Tuned candidate | CV MAE | Fold SD |
+|---|---:|---:|
+| Tuned HistGradientBoosting | 51.3622 | 16.5032 |
+| Tuned Random Forest | 56.7792 | 23.0447 |
+| Tuned Extra Trees | 62.7778 | 21.2193 |
 
-## Diagnostics
-- Train mean rentals: 174.62; holdout mean: 248.56.
-- Selected model train R² 0.936 vs holdout R² 0.879; consistent with some generalisation gap.
-- Holdout mean residual by month (actual−predicted): Sep +28.91; Oct +28.87; Nov −4.29; Dec −32.93. Positive means underprediction.
-- Feature permutation importance was measured on half of the holdout with three repeats for computational efficiency; it is a diagnostic, not causal.
-- Selected tree model's elapsed-day trend feature did not show useful permutation importance; do not claim it fixes extrapolation.
+## Seasonal-baseline indexing correction
+CV uses `X_cv = X_train.iloc[::4]` and `y_cv = y_train.iloc[::4]`. Seasonal fold frames also use `df.iloc[:split_idx].iloc[::4]` before applying fold indices, ensuring predictor-frame rows and target rows correspond. The correction is verified in notebook code and fold output. Seasonal fold MAEs: 56.7365, 60.0288, 155.6081 (strong temporal variation in fold 3).
+
+## Tuning (bounded search)
+Four configurations per family (12 configurations total), 3 chronological folds, every-fourth-row sample:
+- RF: selected 50 trees, unlimited depth, max_features 0.8, min_samples_leaf 2; CV MAE 56.7792.
+- Extra Trees: selected 50 trees, unlimited depth, max_features 0.8, min_samples_leaf 2; CV MAE 62.7778.
+- HGB: selected max_iter 100, learning_rate 0.1, max_leaf_nodes 15, L2=1.0; CV MAE 51.3622.
+
+This is a bounded search, not exhaustive optimisation.
+
+## Data-quality audit
+- zero windspeed 2,180; retained as plausible calm conditions and sensitivity-tested.
+- zero humidity 22; converted to missing and imputed within preprocessing pipeline.
+- missing hourly timestamps 165; reported without fabricated targets.
+- `temp`/`atemp` correlation 0.987672; `atemp` excluded.
+- target skew 1.277412.
+
+## Engineered features
+The notebook's Section 4.1 creates five predictor-only features:
+- `hour_sin` and `hour_cos`: cyclic encoding of hour, preserving the relationship between late night and midnight.
+- `hour_workingday_interaction`: allows hourly patterns to differ between working and non-working days.
+- `temp_squared`: allows a nonlinear temperature relationship.
+- `day_index`: elapsed days from the first timestamp, included as a trend candidate and evaluated critically.
+
+These features are derived from timestamp, calendar and weather predictors; they do not use the target variable.
+
+## Figures
+29 current figures generated by this run. The notebook clears figures at the beginning and saves fresh outputs. Separate holdout RMSE and R² charts complement MAE and CV comparison.
+
+## Important interpretation
+Tuned HistGradientBoosting is selected by CV, despite Tuned Extra Trees having the strongest holdout metrics in this run. Holdout cannot be used to revise selection without test leakage. Fold variability and possible temporal drift remain limitations.

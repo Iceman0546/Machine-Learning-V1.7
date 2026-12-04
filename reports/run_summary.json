@@ -1,5 +1,5 @@
 {
-  "project_version": "3.0",
+  "project_version": "4.1",
   "dataset_source": "UCI Bike Sharing Dataset (hour.csv)",
   "dataset_rows": 17379,
   "dataset_columns": 17,
@@ -11,41 +11,44 @@
   "train_end": "2012-08-06",
   "test_start": "2012-08-07",
   "test_end": "2012-12-31",
-  "selected_model_by_cv": "Random Forest",
-  "selected_cv_mae": 56.812382793260674,
-  "final_test_MAE": 44.31889666736169,
-  "final_test_RMSE": 71.35371051747184,
-  "final_test_R2": 0.8952764182114198,
+  "selected_model_by_cv": "Tuned HistGradientBoosting",
+  "selected_cv_mae": 51.36215142549605,
+  "final_test_MAE": 45.12717813116887,
+  "final_test_RMSE": 69.71008357023535,
+  "final_test_R2": 0.9000454495566478,
   "tuning_results": {
     "Tuned Random Forest": {
       "best_params": {
         "model__max_depth": null,
         "model__max_features": 0.8,
         "model__min_samples_leaf": 2,
-        "model__n_estimators": 25
+        "model__n_estimators": 50
       },
-      "best_cv_mae": 56.812382793260674,
-      "configurations_tested": 2
+      "best_cv_mae": 56.77922572288184,
+      "best_cv_mae_std": 23.044676346553867,
+      "configurations_tested": 4
     },
     "Tuned Extra Trees": {
       "best_params": {
         "model__max_depth": null,
         "model__max_features": 0.8,
         "model__min_samples_leaf": 2,
-        "model__n_estimators": 25
+        "model__n_estimators": 50
       },
-      "best_cv_mae": 63.99250405968839,
-      "configurations_tested": 2
+      "best_cv_mae": 62.777838234218414,
+      "best_cv_mae_std": 21.219320661921735,
+      "configurations_tested": 4
     },
     "Tuned HistGradientBoosting": {
       "best_params": {
         "model__l2_regularization": 1.0,
         "model__learning_rate": 0.1,
-        "model__max_iter": 50,
+        "model__max_iter": 100,
         "model__max_leaf_nodes": 15
       },
-      "best_cv_mae": 56.986552935489804,
-      "configurations_tested": 2
+      "best_cv_mae": 51.36215142549605,
+      "best_cv_mae_std": 16.50322381860975,
+      "configurations_tested": 4
     }
   },
   "n_cv_splits": 3,
@@ -68,5 +71,5 @@
     "temp_squared",
     "day_index"
   ],
-  "figure_count": 23
+  "figure_count": 29
 }
